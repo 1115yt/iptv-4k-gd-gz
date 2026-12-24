@@ -561,12 +561,18 @@ def update_readme(
         mc_lines.append(f"- **{prov}三网**：{status}")
     mc_block = "\n".join(mc_lines)
 
-    content = f"""# 广东三网 & 贵州三网 4K IPTV 自动源（私有自用）
+    content = f"""# 广东三网 & 贵州三网 4K IPTV 自动源
 
 自动定时拉取 **广东三网（电信/移动/联通）** 与 **贵州三网（电信/移动/联通）** 组播代理源，并聚合 **全国 4K 超高清 + 广东/贵州地方台 + 央视/卫视兜底源**，确保任意时间都有可用频道。
 
 - **最近更新时间（北京时间）**：`{updated_at}`
 - **自动更新频率**：GitHub Actions 每天自动运行 3 次（北京时间 07:30 / 15:30 / 21:30），也支持在 Actions 页面手动点击 `Run workflow` 立即刷新。
+
+## 推荐订阅直链（已加国内加速前缀）
+
+- **全量总表（推荐）**：`https://gh-proxy.org/https://raw.githubusercontent.com/1115yt/iptv-4k-gd-gz/main/m3u/gd-gz-all.m3u`
+- **纯 4K 聚合**：`https://gh-proxy.org/https://raw.githubusercontent.com/1115yt/iptv-4k-gd-gz/main/m3u/4k-all.m3u`
+- **EPG 节目单（可选）**：`http://epg.51zmt.top:8000/e.xml.gz`
 
 ## 本次组播源抓取状态
 
@@ -578,17 +584,12 @@ def update_readme(
 | :--- | ---: | :--- | :--- |
 {table_body}
 
-## 私有仓库订阅说明
+## 本地手动刷新
 
-本仓库为 **Private（私有仓库）**，播放器无法直接匿名访问 `raw.githubusercontent.com`。常见使用方式：
-
-1. **在电脑/NAS 定时 `git pull`**，用局域网轻量 HTTP 服务（如 `python -m http.server` / Nginx / Alist / 飞牛）给电视盒子或手机播放器提供局域网直链（最稳、免折腾 Token）。
-2. **播放器带 Token 订阅**（如支持自定义请求头的播放器）：在 GitHub 创建一个仅对本仓库具有 `Contents: Read-only` 权限的 Fine-grained PAT，通过请求头 `Authorization: Bearer <YOUR_TOKEN>` 拉取 `https://raw.githubusercontent.com/1115yt/iptv-4k-gd-gz/main/m3u/gd-gz-all.m3u`。
-3. **本地手动刷新**：
-   ```bash
-   pip install -r requirements.txt
-   python scripts/update_iptv.py
-   ```
+```bash
+pip install -r requirements.txt
+python scripts/update_iptv.py
+```
 
 ## 免责声明
 
