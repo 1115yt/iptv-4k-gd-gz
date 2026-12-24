@@ -442,7 +442,7 @@ def parse_m3u_content(text: str) -> list[dict]:
         if line.startswith("#EXTINF"):
             group_m = re.search(r'group-title="([^"]*)"', line)
             logo_m = re.search(r'tvg-logo="([^"]*)"', line)
-            name = line.split(",", 1)[-1].strip() if "," in line else ""
+            name = line.rsplit(",", 1)[-1].strip() if "," in line else ""
             current_meta = {
                 "name": name,
                 "group": group_m.group(1).strip() if group_m else "",
@@ -493,6 +493,20 @@ def fetch_fallback_sources() -> list[dict]:
 def build_tvg_logo_url(channel_name: str) -> str:
     safe_name = quote(channel_name.strip(), safe="")
     return f"{TVG_LOGO_BASE_URL}{safe_name}.png"
+
+
+def cap_per_channel(items: list[dict], max_per_name: int = 6) -> list[dict]:
+    """按频道名限制最多保留 N 条线路，保证频道种类齐全且文件不臃肿。"""
+    counts: dict[str, int] = {}
+    result: list[dict] = []
+    for item in items:
+        key = item["name"].strip().lower()
+        c = counts.get(key, 0)
+        if c >= max_per_name:
+            continue
+        counts[key] = c + 1
+        result.append(item)
+    return result
 
 
 def write_playlist_pair(
@@ -683,7 +697,7 @@ def main() -> None:
             url = item["url"]
             group = item["group"]
 
-            if RE_4K.search(name) or RE_4K.search(url):
+            if RE_4K.search(name):
                 if url not in seen_k4_urls:
                     seen_k4_urls.add(url)
                     k4_entries.append(item)
@@ -698,15 +712,15 @@ def main() -> None:
                 fb_weishi.append(item)
 
         if fb_4k:
-            master_groups.append(("4K超高清(公网兜底)", fb_4k))
+            master_groups.append(("4K超高清(公网兜底)", cap_per_channel(fb_4k, 8)))
         if fb_gd:
-            master_groups.append(("广东地方台(公网兜底)", fb_gd))
+            master_groups.append(("广东地方台(公网兜底)", cap_per_channel(fb_gd, 6)))
         if fb_gz:
-            master_groups.append(("贵州地方台(公网兜底)", fb_gz))
+            master_groups.append(("贵州地方台(公网兜底)", cap_per_channel(fb_gz, 6)))
         if fb_cctv:
-            master_groups.append(("央视(公网兜底)", fb_cctv[:120]))
+            master_groups.append(("央视(公网兜底)", cap_per_channel(fb_cctv, 5)))
         if fb_weishi:
-            master_groups.append(("卫视(公网兜底)", fb_weishi[:120]))
+            master_groups.append(("卫视(公网兜底)", cap_per_channel(fb_weishi, 5)))
 
     # 3. 导出纯 4K 聚合表
     if k4_entries:
