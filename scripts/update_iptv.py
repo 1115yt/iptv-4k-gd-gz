@@ -16,6 +16,8 @@ import json
 import os
 import re
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from urllib.parse import quote, urlparse
@@ -527,8 +529,103 @@ def _url_host_key(url: str) -> str:
         return url.lower()
 
 
-def cap_per_channel(items: list[dict], max_per_name: int = 5) -> list[dict]:
-    """按归一化频道名筛选备用线路：URL 严格去重，并优先挑选不同主机/IP 的线路作多路容灾。"""
+def probe_stream(url: str, timeout: float = 3.0) -> tuple[bool, float]:
+    """探测单条直播流是否存活并测量首包响应耗时（毫秒）。"""
+    if not url.startswith(("http://", "https://")):
+        return False, float("inf")
+    t0 = time.monotonic()
+    resp = None
+    try:
+        connect_timeout = min(2.5, timeout)
+        resp = requests.get(
+            url,
+            stream=True,
+            timeout=(connect_timeout, timeout),
+            headers={"User-Agent": USER_AGENT},
+            allow_redirects=True,
+        )
+        if resp.status_code not in (200, 206):
+            return False, float("inf")
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        if "text/html" in ctype:
+            return False, float("inf")
+
+        data = b""
+        for chunk in resp.iter_content(chunk_size=8192):
+            if chunk:
+                data += chunk
+                if len(data) >= 32768 or (time.monotonic() - t0) >= timeout:
+                    break
+
+        if not data:
+            return False, float("inf")
+        head_lower = data[:512].lstrip().lower()
+        if head_lower.startswith((b"<!doctype html", b"<html", b"<head", b"<body")):
+            return False, float("inf")
+        if b"#extm3u" in head_lower:
+            if (b"#extinf" not in head_lower) and (b"#ext-x-stream-inf" not in head_lower):
+                return False, float("inf")
+        elif len(data) < 128:
+            return False, float("inf")
+
+        latency_ms = round((time.monotonic() - t0) * 1000.0, 1)
+        return True, latency_ms
+    except Exception:
+        return False, float("inf")
+    finally:
+        if resp is not None:
+            try:
+                resp.close()
+            except Exception:
+                pass
+
+
+def probe_urls_concurrent(
+    urls: list[str],
+    timeout: float = 3.0,
+    max_workers: int = 36,
+) -> dict[str, tuple[bool, float]]:
+    """并发测活/测速去重后的 URL 列表，返回 {url: (alive, latency_ms)}。"""
+    unique_urls = list(dict.fromkeys(urls))
+    if not unique_urls:
+        return {}
+    _log_event(f"[*] 开始并发测活测速：{len(unique_urls)} 条候选线路（并发 {max_workers}，超时 {timeout}s）...")
+    t_start = time.monotonic()
+    results: dict[str, tuple[bool, float]] = {}
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        future_map = {pool.submit(probe_stream, u, timeout): u for u in unique_urls}
+        for fut in as_completed(future_map):
+            u = future_map[fut]
+            try:
+                results[u] = fut.result()
+            except Exception:
+                results[u] = (False, float("inf"))
+    alive_cnt = sum(1 for ok, _ in results.values() if ok)
+    cost = time.monotonic() - t_start
+    _log_event(f"[+] 测活完成：存活 {alive_cnt}/{len(unique_urls)} 条，耗时 {cost:.1f}s。")
+    return results
+
+
+def probe_multicast_proxy(ch_list: list[tuple[str, str]], timeout: float = 3.0) -> tuple[bool, float]:
+    """对单条组播代理抽样测活（最多 3 个频道），避免高频请求压垮单代理 IP。"""
+    sample_urls = [u for _, u in ch_list[:3]]
+    latencies: list[float] = []
+    for u in sample_urls:
+        ok, ms = probe_stream(u, timeout=timeout)
+        if ok:
+            latencies.append(ms)
+    if latencies:
+        return True, round(sum(latencies) / len(latencies), 1)
+    return False, float("inf")
+
+
+def cap_per_channel(
+    items: list[dict],
+    max_per_name: int = 5,
+    probe_results: dict[str, tuple[bool, float]] | None = None,
+    fallback_when_all_dead: int = 2,
+) -> list[dict]:
+    """按归一化频道名筛选备用线路：URL 严格去重，按测活耗时优先排序并优先不同主机/IP。"""
     buckets: dict[str, list[dict]] = {}
     order: list[str] = []
     seen_urls: set[str] = set()
@@ -544,29 +641,38 @@ def cap_per_channel(items: list[dict], max_per_name: int = 5) -> list[dict]:
             order.append(key)
         buckets[key].append(item)
 
-    result: list[dict] = []
-    for key in order:
-        candidates = buckets[key]
+    def _pick_host_diverse(cands: list[dict], limit: int) -> list[dict]:
         picked: list[dict] = []
         used_hosts: set[str] = set()
         leftovers: list[dict] = []
-
-        # 第一轮：优先不同主机/IP，提升单节点挂掉时的备用可用率
-        for item in candidates:
-            host = _url_host_key(item["url"])
+        for it in cands:
+            host = _url_host_key(it["url"])
             if host not in used_hosts:
                 used_hosts.add(host)
-                picked.append(item)
-                if len(picked) >= max_per_name:
+                picked.append(it)
+                if len(picked) >= limit:
                     break
             else:
-                leftovers.append(item)
+                leftovers.append(it)
+        if len(picked) < limit:
+            picked.extend(leftovers[: limit - len(picked)])
+        return picked
 
-        # 第二轮：不足上限时再从同主机不同路径补齐
-        if len(picked) < max_per_name:
-            picked.extend(leftovers[: max_per_name - len(picked)])
-
-        result.extend(picked)
+    result: list[dict] = []
+    for key in order:
+        candidates = buckets[key]
+        if probe_results is not None:
+            alive_cands = [
+                it for it in candidates if probe_results.get(it["url"], (False, float("inf")))[0]
+            ]
+            if alive_cands:
+                alive_cands.sort(key=lambda it: probe_results[it["url"]][1])
+                result.extend(_pick_host_diverse(alive_cands, max_per_name))
+            elif fallback_when_all_dead > 0:
+                # 避免海外 GitHub Actions 节点因国内地域限制误删国内可用源，保留少量兜底
+                result.extend(_pick_host_diverse(candidates, min(fallback_when_all_dead, max_per_name)))
+        else:
+            result.extend(_pick_host_diverse(candidates, max_per_name))
     return result
 
 
@@ -618,6 +724,7 @@ def update_readme(
     repo_root: str,
     file_stats: list[tuple[str, int, str]],
     multicast_summary: dict[str, int],
+    probe_summary: tuple[int, int] | None = None,
 ) -> None:
     readme_path = os.path.join(repo_root, "README.md")
     updated_at = _now_beijing_str()
@@ -634,6 +741,9 @@ def update_readme(
         cnt = multicast_summary.get(prov, 0)
         status = f"存活 {cnt} 条代理源" if cnt > 0 else "当前上游暂无存活公网组播代理（已启用公网 4K/地方台兜底）"
         mc_lines.append(f"- **{prov}三网**：{status}")
+    if probe_summary is not None:
+        alive_n, total_n = probe_summary
+        mc_lines.append(f"- **公网兜底测活**：本次抽检 `{total_n}` 条候选线路，存活可直连 `{alive_n}` 条（已按首包延迟从快到慢排序）")
     mc_block = "\n".join(mc_lines)
 
     content = f"""# 广东三网 & 贵州三网 4K IPTV 自动源
@@ -674,6 +784,8 @@ def update_readme(
 
 ## 去重与备用线路筛选规则
 
+- **并发测活与首包测速排序**：生成播放列表前自动并发探测候选流可用性与首包延迟（拦截 404/空流/HTML 误报页），将**响应最快的存活线路排在 `#1`**，减少播放器自动切源等待。
+- **死链剔除与地域兜底**：同一频道只要存在存活线路，死链会被自动剔除；若某频道因海外 Actions 节点地域限制全部探测失败，则保留至多 **2 条** 异主机原始线路作国内兜底。
 - **精确 URL 去重**：跨所有上游先按完整播放地址去重，避免完全重复的条目。
 - **频道名归一化归类**：自动忽略空格、短横线、括号标记及 `高清/超清/标清/HD/FHD/备用` 后缀（保留 `4K` 标识），将同一频道的不同上游线路归为一组。
 - **异主机优先容灾**：同一频道优先挑选来自**不同主机/IP** 的线路，避免单节点失效导致全部备用不可用；不足上限时再补齐同主机不同路径。
@@ -704,6 +816,9 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--max-per-carrier", type=int, default=5, help="每运营商最多保留源数（默认 5）")
     ap.add_argument("--max-age-hours", type=int, default=24, help="组播源最大更新时效（小时，默认 24）")
     ap.add_argument("--skip-fallback", action="store_true", help="跳过公网兜底源拉取")
+    ap.add_argument("--skip-probe", action="store_true", help="跳过并发测活与测速排序")
+    ap.add_argument("--probe-timeout", type=float, default=3.0, help="单条流测活超时秒数（默认 3.0）")
+    ap.add_argument("--probe-workers", type=int, default=36, help="并发测活线程数（默认 36）")
     return ap.parse_args()
 
 
@@ -738,6 +853,15 @@ def main() -> None:
         multicast_summary[province] = total_sources
 
         for group_title, sources in sorted(grouped_sources.items()):
+            # 抽样测活并按响应速度对同运营商的组播代理排序（最快排第 1）
+            if not args.skip_probe and len(sources) > 1:
+                scored_sources = []
+                for ch_list in sources:
+                    ok, avg_ms = probe_multicast_proxy(ch_list, timeout=args.probe_timeout)
+                    scored_sources.append((not ok, avg_ms, ch_list))
+                scored_sources.sort(key=lambda x: (x[0], x[1]))
+                sources = [x[2] for x in scored_sources]
+
             # 合并同一运营商到总表（去重）
             merged_carrier: list[dict] = []
             seen_carrier_urls: set[str] = set()
@@ -767,6 +891,10 @@ def main() -> None:
                 master_groups.append((f"{group_title}组播", merged_carrier))
 
     # 2. 拉取全国 4K & 地方台 & 央视卫视兜底源
+    probe_results: dict[str, tuple[bool, float]] | None = None
+    probe_summary: tuple[int, int] | None = None
+    fb_pools: list[tuple[str, list[dict], int]] = []
+
     if not args.skip_fallback:
         fallback_items = fetch_fallback_sources()
 
@@ -798,28 +926,45 @@ def main() -> None:
             elif RE_WEISHI.search(name) or "卫视" in group:
                 fb_weishi.append(item)
 
-        if fb_4k:
-            master_groups.append(("4K超高清(公网兜底)", cap_per_channel(fb_4k, 6)))
-        if fb_gd:
-            master_groups.append(("广东地方台(公网兜底)", cap_per_channel(fb_gd, 5)))
-        if fb_gz:
-            master_groups.append(("贵州地方台(公网兜底)", cap_per_channel(fb_gz, 5)))
-        if fb_cctv:
-            master_groups.append(("央视(公网兜底)", cap_per_channel(fb_cctv, 5)))
-        if fb_weishi:
-            master_groups.append(("卫视(公网兜底)", cap_per_channel(fb_weishi, 5)))
-        if fb_hktw:
-            master_groups.append(("港澳台(公网兜底)", cap_per_channel(fb_hktw, 4)))
+        fb_pools = [
+            ("4K超高清(公网兜底)", cap_per_channel(fb_4k, 12), 6),
+            ("广东地方台(公网兜底)", cap_per_channel(fb_gd, 10), 5),
+            ("贵州地方台(公网兜底)", cap_per_channel(fb_gz, 10), 5),
+            ("央视(公网兜底)", cap_per_channel(fb_cctv, 10), 5),
+            ("卫视(公网兜底)", cap_per_channel(fb_weishi, 10), 5),
+            ("港澳台(公网兜底)", cap_per_channel(fb_hktw, 8), 4),
+        ]
 
-    # 3. 导出纯 4K 聚合表（按频道筛选最多 6 条异主机备用线路）
-    if k4_entries:
-        k4_filtered = cap_per_channel(k4_entries, 6)
+    # 2.5 并发测活并按首包延迟排序（将秒开线路排到 #1）
+    k4_candidates = cap_per_channel(k4_entries, 12) if k4_entries else []
+    if not args.skip_probe:
+        probe_url_pool: list[str] = [it["url"] for it in k4_candidates]
+        for _, pool_items, _ in fb_pools:
+            probe_url_pool.extend(it["url"] for it in pool_items)
+        if probe_url_pool:
+            probe_results = probe_urls_concurrent(
+                probe_url_pool,
+                timeout=args.probe_timeout,
+                max_workers=args.probe_workers,
+            )
+            alive_cnt = sum(1 for ok, _ in probe_results.values() if ok)
+            probe_summary = (alive_cnt, len(probe_results))
+
+    for group_label, pool_items, final_cap in fb_pools:
+        if pool_items:
+            filtered = cap_per_channel(pool_items, final_cap, probe_results=probe_results)
+            if filtered:
+                master_groups.append((group_label, filtered))
+
+    # 3. 导出纯 4K 聚合表（按频道筛选最多 6 条异主机备用线路，最快排 #1）
+    if k4_candidates:
+        k4_filtered = cap_per_channel(k4_candidates, 6, probe_results=probe_results)
         cnt_4k = write_playlist_pair(
             os.path.join(m3u_dir, "4k-all.m3u"),
             os.path.join(txt_dir, "4k-all.txt"),
             [("4K超高清聚合", k4_filtered)],
         )
-        file_stats.insert(0, ("4k-all", cnt_4k, "广东/贵州组播 + 多上游公网 4K 超高清聚合（已去重留备用）"))
+        file_stats.insert(0, ("4k-all", cnt_4k, "广东/贵州组播 + 多上游公网 4K 超高清聚合（已测活排序留备用）"))
 
     # 4. 导出广东+贵州一站式总表
     if master_groups:
@@ -828,9 +973,9 @@ def main() -> None:
             os.path.join(txt_dir, "gd-gz-all.txt"),
             master_groups,
         )
-        file_stats.insert(0, ("gd-gz-all", cnt_all, "推荐订阅：广东/贵州组播 + 4K + 地方台 + 央视卫视 + 港澳台（已去重留备用）"))
+        file_stats.insert(0, ("gd-gz-all", cnt_all, "推荐订阅：广东/贵州组播 + 4K + 地方台 + 央视卫视 + 港澳台（已测活排序留备用）"))
 
-    update_readme(repo_root, file_stats, multicast_summary)
+    update_readme(repo_root, file_stats, multicast_summary, probe_summary=probe_summary)
     _log_event(f"[+] 全部任务完成，共生成 {len(file_stats)} 组播放列表。")
 
 
