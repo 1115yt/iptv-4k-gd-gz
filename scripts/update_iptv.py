@@ -18,7 +18,7 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from html import unescape
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 import requests
 from Crypto.Cipher import AES
@@ -38,6 +38,18 @@ TVG_LOGO_BASE_URL = "https://gcore.jsdelivr.net/gh/taksssss/tv/icon/"
 
 FALLBACK_M3U_SOURCES = [
     (
+        "vbskycn-ipv4",
+        "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+    ),
+    (
+        "CCSH-IPTV",
+        "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+    ),
+    (
+        "kimwang-lite",
+        "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u",
+    ),
+    (
         "IPTV2026",
         "https://raw.githubusercontent.com/jiandantv/IPTV2026/main/live.m3u",
     ),
@@ -54,6 +66,10 @@ RE_GD_LOCAL = re.compile(
 )
 RE_GZ_LOCAL = re.compile(
     r"(贵州|贵阳|遵义|六盘水|安顺|毕节|铜仁|黔东南|黔南|黔西南)",
+    re.IGNORECASE,
+)
+RE_HKTW = re.compile(
+    r"(翡翠|明珠|凤凰|TVB|无线|香港|澳门|澳视|HOY|Viu|RTHK|东森|中天|民视|纬来|三立|台视|中视|华视|年代|公视|HBO|美亚|星卫|龙祥)",
     re.IGNORECASE,
 )
 RE_CCTV = re.compile(r"(CCTV|央视|CGTN|风云|怀旧剧场|第一剧场|世界地理|兵器科技|高尔夫)", re.IGNORECASE)
@@ -495,17 +511,62 @@ def build_tvg_logo_url(channel_name: str) -> str:
     return f"{TVG_LOGO_BASE_URL}{safe_name}.png"
 
 
-def cap_per_channel(items: list[dict], max_per_name: int = 6) -> list[dict]:
-    """按频道名限制最多保留 N 条线路，保证频道种类齐全且文件不臃肿。"""
-    counts: dict[str, int] = {}
-    result: list[dict] = []
+def _normalize_channel_key(name: str) -> str:
+    """归一化频道名用于去重和备用线路归类（保留 4K 标记，忽略空格/短横线/高清等后缀）。"""
+    s = name.strip().upper()
+    s = re.sub(r"\[[^\]]*\]|\([^)]*\)|（[^）]*）", "", s)
+    s = re.sub(r"[\s\-_]+", "", s)
+    s = re.sub(r"(高清|超清|标清|HD|FHD|备用\d*)$", "", s)
+    return s or name.strip().upper()
+
+
+def _url_host_key(url: str) -> str:
+    try:
+        return (urlparse(url).hostname or url).lower()
+    except Exception:
+        return url.lower()
+
+
+def cap_per_channel(items: list[dict], max_per_name: int = 5) -> list[dict]:
+    """按归一化频道名筛选备用线路：URL 严格去重，并优先挑选不同主机/IP 的线路作多路容灾。"""
+    buckets: dict[str, list[dict]] = {}
+    order: list[str] = []
+    seen_urls: set[str] = set()
+
     for item in items:
-        key = item["name"].strip().lower()
-        c = counts.get(key, 0)
-        if c >= max_per_name:
+        url = item["url"]
+        if url in seen_urls:
             continue
-        counts[key] = c + 1
-        result.append(item)
+        seen_urls.add(url)
+        key = _normalize_channel_key(item.get("base_name") or item["name"])
+        if key not in buckets:
+            buckets[key] = []
+            order.append(key)
+        buckets[key].append(item)
+
+    result: list[dict] = []
+    for key in order:
+        candidates = buckets[key]
+        picked: list[dict] = []
+        used_hosts: set[str] = set()
+        leftovers: list[dict] = []
+
+        # 第一轮：优先不同主机/IP，提升单节点挂掉时的备用可用率
+        for item in candidates:
+            host = _url_host_key(item["url"])
+            if host not in used_hosts:
+                used_hosts.add(host)
+                picked.append(item)
+                if len(picked) >= max_per_name:
+                    break
+            else:
+                leftovers.append(item)
+
+        # 第二轮：不足上限时再从同主机不同路径补齐
+        if len(picked) < max_per_name:
+            picked.extend(leftovers[: max_per_name - len(picked)])
+
+        result.extend(picked)
     return result
 
 
@@ -689,6 +750,7 @@ def main() -> None:
         fb_4k: list[dict] = []
         fb_gd: list[dict] = []
         fb_gz: list[dict] = []
+        fb_hktw: list[dict] = []
         fb_cctv: list[dict] = []
         fb_weishi: list[dict] = []
 
@@ -706,30 +768,35 @@ def main() -> None:
                 fb_gd.append(item)
             if RE_GZ_LOCAL.search(name) or "贵州" in group:
                 fb_gz.append(item)
+            if RE_HKTW.search(name) or any(k in group for k in ("港澳", "香港", "台湾", "港台")):
+                fb_hktw.append(item)
             if RE_CCTV.search(name) or "央视" in group:
                 fb_cctv.append(item)
             elif RE_WEISHI.search(name) or "卫视" in group:
                 fb_weishi.append(item)
 
         if fb_4k:
-            master_groups.append(("4K超高清(公网兜底)", cap_per_channel(fb_4k, 8)))
+            master_groups.append(("4K超高清(公网兜底)", cap_per_channel(fb_4k, 6)))
         if fb_gd:
-            master_groups.append(("广东地方台(公网兜底)", cap_per_channel(fb_gd, 6)))
+            master_groups.append(("广东地方台(公网兜底)", cap_per_channel(fb_gd, 5)))
         if fb_gz:
-            master_groups.append(("贵州地方台(公网兜底)", cap_per_channel(fb_gz, 6)))
+            master_groups.append(("贵州地方台(公网兜底)", cap_per_channel(fb_gz, 5)))
         if fb_cctv:
             master_groups.append(("央视(公网兜底)", cap_per_channel(fb_cctv, 5)))
         if fb_weishi:
             master_groups.append(("卫视(公网兜底)", cap_per_channel(fb_weishi, 5)))
+        if fb_hktw:
+            master_groups.append(("港澳台(公网兜底)", cap_per_channel(fb_hktw, 4)))
 
-    # 3. 导出纯 4K 聚合表
+    # 3. 导出纯 4K 聚合表（按频道筛选最多 6 条异主机备用线路）
     if k4_entries:
+        k4_filtered = cap_per_channel(k4_entries, 6)
         cnt_4k = write_playlist_pair(
             os.path.join(m3u_dir, "4k-all.m3u"),
             os.path.join(txt_dir, "4k-all.txt"),
-            [("4K超高清聚合", k4_entries)],
+            [("4K超高清聚合", k4_filtered)],
         )
-        file_stats.insert(0, ("4k-all", cnt_4k, "广东/贵州组播 + 全国公网 4K 超高清聚合"))
+        file_stats.insert(0, ("4k-all", cnt_4k, "广东/贵州组播 + 多上游公网 4K 超高清聚合（已去重留备用）"))
 
     # 4. 导出广东+贵州一站式总表
     if master_groups:
@@ -738,7 +805,7 @@ def main() -> None:
             os.path.join(txt_dir, "gd-gz-all.txt"),
             master_groups,
         )
-        file_stats.insert(0, ("gd-gz-all", cnt_all, "推荐订阅：广东/贵州三网组播 + 4K + 地方台 + 央视卫视兜底"))
+        file_stats.insert(0, ("gd-gz-all", cnt_all, "推荐订阅：广东/贵州组播 + 4K + 地方台 + 央视卫视 + 港澳台（已去重留备用）"))
 
     update_readme(repo_root, file_stats, multicast_summary)
     _log_event(f"[+] 全部任务完成，共生成 {len(file_stats)} 组播放列表。")
