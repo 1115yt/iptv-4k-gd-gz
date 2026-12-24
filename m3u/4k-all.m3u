@@ -1,96 +1,96 @@
 #EXTM3U x-tvg-url="http://epg.51zmt.top:8000/e.xml.gz"
-#EXTINF:-1 tvg-id="CCTV4K [广东电信]" tvg-name="CCTV4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",CCTV4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.194:5146
-#EXTINF:-1 tvg-id="CCTV4K [广东电信]" tvg-name="CCTV4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",CCTV4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.1.180:5146
-#EXTINF:-1 tvg-id="CCTV16 4K [广东电信]" tvg-name="CCTV16 4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV16%204K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",CCTV16 4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.165:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.2:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.3:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.153:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.233:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.1.13:5146
-#EXTINF:-1 tvg-id="东方卫视4K [广东电信]" tvg-name="东方卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",东方卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.59:5146
-#EXTINF:-1 tvg-id="广东卫视4K [广东电信]" tvg-name="广东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.27:5146
-#EXTINF:-1 tvg-id="广东卫视4K [广东电信]" tvg-name="广东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.65:5146
-#EXTINF:-1 tvg-id="广东卫视4K [广东电信]" tvg-name="广东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.66:5146
-#EXTINF:-1 tvg-id="深圳卫视4K [广东电信]" tvg-name="深圳卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.67:5146
-#EXTINF:-1 tvg-id="深圳卫视4K [广东电信]" tvg-name="深圳卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.1.14:5146
-#EXTINF:-1 tvg-id="湖南卫视4K [广东电信]" tvg-name="湖南卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",湖南卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.56:5146
-#EXTINF:-1 tvg-id="山东卫视4K [广东电信]" tvg-name="山东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",山东卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.61:5146
-#EXTINF:-1 tvg-id="四川卫视4K [广东电信]" tvg-name="四川卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",四川卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.60:5146
-#EXTINF:-1 tvg-id="浙江卫视4K [广东电信]" tvg-name="浙江卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",浙江卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.58:5146
-#EXTINF:-1 tvg-id="江苏卫视4K [广东电信]" tvg-name="江苏卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",江苏卫视4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.57:5146
-#EXTINF:-1 tvg-id="广东综艺4K [广东电信]" tvg-name="广东综艺4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.244:5146
-#EXTINF:-1 tvg-id="广东综艺4K [广东电信]" tvg-name="广东综艺4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.0.245:5146
-#EXTINF:-1 tvg-id="广东综艺4K [广东电信]" tvg-name="广东综艺4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
-http://183.6.101.149:4023/rtp/239.77.1.237:5146
-#EXTINF:-1 tvg-id="南国都市4K [广东电信]" tvg-name="南国都市4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8D%97%E5%9B%BD%E9%83%BD%E5%B8%824K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",南国都市4K [广东电信]
-http://183.6.101.149:4023/rtp/239.253.43.99:5146
-#EXTINF:-1 tvg-id="CCTV4K [广东电信]" tvg-name="CCTV4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",CCTV4K [广东电信]
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K.png" group-title="4K超高清聚合",CCTV4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.194:5146
-#EXTINF:-1 tvg-id="CCTV4K [广东电信]" tvg-name="CCTV4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",CCTV4K [广东电信]
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K.png" group-title="4K超高清聚合",CCTV4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.1.180:5146
-#EXTINF:-1 tvg-id="CCTV16 4K [广东电信]" tvg-name="CCTV16 4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV16%204K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",CCTV16 4K [广东电信]
+#EXTINF:-1 tvg-id="CCTV16 4K" tvg-name="CCTV16 4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV16%204K.png" group-title="4K超高清聚合",CCTV16 4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.165:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.2:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.3:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.153:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.233:5146
-#EXTINF:-1 tvg-id="北京卫视4K [广东电信]" tvg-name="北京卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.1.13:5146
-#EXTINF:-1 tvg-id="东方卫视4K [广东电信]" tvg-name="东方卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",东方卫视4K [广东电信]
+#EXTINF:-1 tvg-id="东方卫视4K" tvg-name="东方卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",东方卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.59:5146
-#EXTINF:-1 tvg-id="广东卫视4K [广东电信]" tvg-name="广东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-name="广东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.27:5146
-#EXTINF:-1 tvg-id="广东卫视4K [广东电信]" tvg-name="广东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-name="广东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.65:5146
-#EXTINF:-1 tvg-id="广东卫视4K [广东电信]" tvg-name="广东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-name="广东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.66:5146
-#EXTINF:-1 tvg-id="深圳卫视4K [广东电信]" tvg-name="深圳卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
+#EXTINF:-1 tvg-id="深圳卫视4K" tvg-name="深圳卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.67:5146
-#EXTINF:-1 tvg-id="深圳卫视4K [广东电信]" tvg-name="深圳卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
+#EXTINF:-1 tvg-id="深圳卫视4K" tvg-name="深圳卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.1.14:5146
-#EXTINF:-1 tvg-id="湖南卫视4K [广东电信]" tvg-name="湖南卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",湖南卫视4K [广东电信]
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-name="湖南卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",湖南卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.56:5146
-#EXTINF:-1 tvg-id="山东卫视4K [广东电信]" tvg-name="山东卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",山东卫视4K [广东电信]
+#EXTINF:-1 tvg-id="山东卫视4K" tvg-name="山东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",山东卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.61:5146
-#EXTINF:-1 tvg-id="四川卫视4K [广东电信]" tvg-name="四川卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",四川卫视4K [广东电信]
+#EXTINF:-1 tvg-id="四川卫视4K" tvg-name="四川卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",四川卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.60:5146
-#EXTINF:-1 tvg-id="浙江卫视4K [广东电信]" tvg-name="浙江卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",浙江卫视4K [广东电信]
+#EXTINF:-1 tvg-id="浙江卫视4K" tvg-name="浙江卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",浙江卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.58:5146
-#EXTINF:-1 tvg-id="江苏卫视4K [广东电信]" tvg-name="江苏卫视4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%864K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",江苏卫视4K [广东电信]
+#EXTINF:-1 tvg-id="江苏卫视4K" tvg-name="江苏卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",江苏卫视4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.57:5146
-#EXTINF:-1 tvg-id="广东综艺4K [广东电信]" tvg-name="广东综艺4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
+#EXTINF:-1 tvg-id="广东综艺4K" tvg-name="广东综艺4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.244:5146
-#EXTINF:-1 tvg-id="广东综艺4K [广东电信]" tvg-name="广东综艺4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
+#EXTINF:-1 tvg-id="广东综艺4K" tvg-name="广东综艺4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.0.245:5146
-#EXTINF:-1 tvg-id="广东综艺4K [广东电信]" tvg-name="广东综艺4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
+#EXTINF:-1 tvg-id="广东综艺4K" tvg-name="广东综艺4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
 http://113.65.163.139:4333/rtp/239.77.1.237:5146
-#EXTINF:-1 tvg-id="南国都市4K [广东电信]" tvg-name="南国都市4K [广东电信]" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8D%97%E5%9B%BD%E9%83%BD%E5%B8%824K%20%5B%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1%5D.png" group-title="4K超高清聚合",南国都市4K [广东电信]
+#EXTINF:-1 tvg-id="南国都市4K" tvg-name="南国都市4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8D%97%E5%9B%BD%E9%83%BD%E5%B8%824K.png" group-title="4K超高清聚合",南国都市4K [广东电信]
 http://113.65.163.139:4333/rtp/239.253.43.99:5146
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K.png" group-title="4K超高清聚合",CCTV4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.194:5146
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV4K.png" group-title="4K超高清聚合",CCTV4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.1.180:5146
+#EXTINF:-1 tvg-id="CCTV16 4K" tvg-name="CCTV16 4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/CCTV16%204K.png" group-title="4K超高清聚合",CCTV16 4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.165:5146
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.2:5146
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.3:5146
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.153:5146
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.233:5146
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-name="北京卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",北京卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.1.13:5146
+#EXTINF:-1 tvg-id="东方卫视4K" tvg-name="东方卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",东方卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.59:5146
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-name="广东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.27:5146
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-name="广东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.65:5146
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-name="广东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",广东卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.66:5146
+#EXTINF:-1 tvg-id="深圳卫视4K" tvg-name="深圳卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.67:5146
+#EXTINF:-1 tvg-id="深圳卫视4K" tvg-name="深圳卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B7%B1%E5%9C%B3%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",深圳卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.1.14:5146
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-name="湖南卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",湖南卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.56:5146
+#EXTINF:-1 tvg-id="山东卫视4K" tvg-name="山东卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",山东卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.61:5146
+#EXTINF:-1 tvg-id="四川卫视4K" tvg-name="四川卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",四川卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.60:5146
+#EXTINF:-1 tvg-id="浙江卫视4K" tvg-name="浙江卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",浙江卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.58:5146
+#EXTINF:-1 tvg-id="江苏卫视4K" tvg-name="江苏卫视4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%864K.png" group-title="4K超高清聚合",江苏卫视4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.57:5146
+#EXTINF:-1 tvg-id="广东综艺4K" tvg-name="广东综艺4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.244:5146
+#EXTINF:-1 tvg-id="广东综艺4K" tvg-name="广东综艺4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.0.245:5146
+#EXTINF:-1 tvg-id="广东综艺4K" tvg-name="广东综艺4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%B9%BF%E4%B8%9C%E7%BB%BC%E8%89%BA4K.png" group-title="4K超高清聚合",广东综艺4K [广东电信]
+http://183.6.101.149:4023/rtp/239.77.1.237:5146
+#EXTINF:-1 tvg-id="南国都市4K" tvg-name="南国都市4K" tvg-logo="https://gcore.jsdelivr.net/gh/taksssss/tv/icon/%E5%8D%97%E5%9B%BD%E9%83%BD%E5%B8%824K.png" group-title="4K超高清聚合",南国都市4K [广东电信]
+http://183.6.101.149:4023/rtp/239.253.43.99:5146
 #EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV16.png" group-title="4K超高清聚合",CCTV16
 http://198.204.228.26/live/cctv164k.m3u8
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV4K.png" group-title="4K超高清聚合",CCTV4K
