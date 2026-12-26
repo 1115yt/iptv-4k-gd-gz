@@ -1,58 +1,36 @@
 4K超高清聚合,#genre#
+东方卫视4K,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
+苏州4K,http://tylive.kan0512.com/norecord/csztv4k_4k.flv
+苏州4K,http://live-auth.51kandianshi.com/szgd/csztv4k_hd.flv
+苏州4K,http://tylive.kan0512.com/norecord/csztv4k_fhd.flv
+苏州4K,https://tylive.kan0512.com/norecord/csztv4k_fhd.m3u8
+苏州4K,https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
+苏州4K,http://live-auth.51kandianshi.com/szgd/csztv4k_fhd.m3u8
 CCTV4K,http://38.75.136.137:98/gslb/dsdqbv/cctv4k.m3u8?auth=test20251009
-CCTV4K,http://192.151.150.154/live/cctv8k.m3u8
 CCTV4K,http://107.150.60.122/live/cctv4k.m3u8
 CCTV4K,http://198.204.228.26/live/cctv4k.m3u8
 CCTV4K,http://104.152.209.49:8181/720p/cctv4k.m3u8
-CCTV4K,http://106.59.3.189:55555/rtp/239.200.200.202:8784
-CCTV16 4K [广东电信],http://183.6.101.149:4023/rtp/239.77.0.165:5146
-CCTV16 4K [广东电信],http://113.65.163.139:4333/rtp/239.77.0.165:5146
-北京卫视4K,http://118.193.115.2:9901/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0
-北京卫视4K,http://222.223.41.27:8888/hls/31/index.m3u8
-北京卫视4K [广东电信],http://183.6.101.149:4023/rtp/239.77.0.2:5146
-北京卫视4K,http://110.40.170.5:8890/diai/live_iptv.php?id=23&token=sfjfd78tfk
-北京卫视4K,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BEIJING-HQ/G_BEIJING-HQ.m3u8
-北京卫视4K,http://go.kdsvip.top/ysp/bjws
-东方卫视4K [广东电信],http://113.65.163.139:4333/rtp/239.77.0.59:5146
-东方卫视4K [广东电信],http://183.6.101.149:4023/rtp/239.77.0.59:5146
-东方卫视4K,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
-广东卫视4K,http://38.75.136.137:98/gslb/dsdqpub/gdws4k.m3u8?auth=testpub
-广东卫视4K,http://107.150.60.122/live/gdws4k.m3u8
-广东卫视4K,http://110.40.170.5:8890/diai/live_iptv.php?id=27&token=sfjfd78tfk
-广东卫视4K,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8
-广东卫视4K,http://go.kdsvip.top/ysp/gdws
-深圳卫视4K,http://60.13.52.236:65500/newlive/live/hls/24/live.m3u8
+CCTV4K,http://180.154.73.187:58888/rtp/233.18.204.188:5140
+CCTV4K,http://124.112.188.31:4022/rtp/238.1.78.137:6968
+4K岳云鹏,https://vd2.bdstatic.com/mda-meqitprx5ti8ed1a/720p/h264/1621948823045463060/mda-meqitprx5ti8ed1a.mp4
+湖南卫视4K,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
+浙江卫视4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
+河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8
+深圳卫视4K,http://198.204.228.26/live/szws4k.m3u8
 深圳卫视4K,http://218.104.239.114:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0
-深圳卫视4K,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8
 深圳卫视4K,http://livepull-tcyzb.sztv.com.cn/4KBack.m3u8
+深圳卫视4K,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8
 深圳卫视4K,https://meilikeai.cn/3hvnwbnw
 深圳卫视4K,http://8.138.7.223/tv/gd.php?id=0201
-湖南卫视4K [广东电信],http://113.65.163.139:4333/rtp/239.77.0.56:5146
-湖南卫视4K,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
-山东卫视4K [广东电信],http://183.6.101.149:4023/rtp/239.77.0.61:5146
-四川卫视4K [广东电信],http://183.6.101.149:4023/rtp/239.77.0.60:5146
-浙江卫视4K,http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
-浙江卫视4K [广东电信],http://113.65.163.139:4333/rtp/239.77.0.58:5146
-江苏卫视4K [广东电信],http://183.6.101.149:4023/rtp/239.77.0.57:5146
-江苏卫视4K [广东电信],http://113.65.163.139:4333/rtp/239.77.0.57:5146
-广东综艺4K [广东电信],http://183.6.101.149:4023/rtp/239.77.0.244:5146
-广东综艺4K [广东电信],http://113.65.163.139:4333/rtp/239.77.0.244:5146
-南国都市4K [广东电信],http://113.65.163.139:4333/rtp/239.253.43.99:5146
-苏州4K,http://8.138.7.223/so/tool/live/20261205081440_00026.m3u8
-苏州4K,http://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
-苏州4K,http://8.134.101.151/jssz
-苏州4k,http://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8
-苏州4K,http://tylive.kan0512.com/norecord/csztv4k_hd.flv
-苏州4K,http://tylive.kan0512.com/norecord/csztv4k_fhd.flv
-4K岳云鹏,https://vd2.bdstatic.com/mda-meqitprx5ti8ed1a/720p/h264/1621948823045463060/mda-meqitprx5ti8ed1a.mp4
-河北4K,https://event.pull.hebtv.com:443/live/live101.m3u8
+广东卫视4K,http://38.75.136.137:98/gslb/dsdqpub/gdws4k.m3u8?auth=testpub
+广东卫视4K,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8
+北京卫视4K,http://222.223.41.27:8888/hls/31/index.m3u8
+北京卫视4K,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BEIJING-HQ/G_BEIJING-HQ.m3u8
 北京4K,http://[2409:8087:1:20:20::26]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226550/1.m3u8?GuardEncType=2&accountinfo=~~V2.0~e2qS8h6u-xp3gd50vNr1sw~_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNPPFD3HVWEytEVyliOxehfe%2CEND
+欢笑剧场4K,http://107.150.60.122/live/hxjchd.m3u8
 欢笑剧场4K,http://173.208.212.130:8181/720p/hxjchd.m3u8
-欢笑剧场4K,http://204.12.221.218:8181/3m1080p/hxjchd.m3u8
-欢笑剧场4K,http://111.167.224.156:4022/rtp/225.1.1.139:5002
-欢笑剧场4K,http://117.8.142.119:8834/rtp/225.1.1.139:5002
-欢笑剧场4K,http://117.9.44.129:8188/rtp/225.1.1.139:5002
-欢笑剧场4K,http://117.8.143.247:8834/rtp/225.1.1.139:5002
+欢笑剧场4K,http://198.204.228.26/live/hxjchd.m3u8
+欢笑剧场4K,http://sagrad.org:8181/3m1080p/hxjchd.m3u8
 Love Nature 4K,http://kkk.jjjj.jiduo.me/api.php?n=tttt&id=1761&tk=f6cc1e0a0e1a
 华数4K,http://111.22.153.159:35455/itv/2000000004000000014.m3u8?cdn=hnbblive
 华数4K,http://home.wwang.pw:35455/itv/2000000004000000014.m3u8?cdn=hnbblive
